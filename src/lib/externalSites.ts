@@ -59,6 +59,34 @@ export const JOB_REFERENCE_SITES: ExternalSiteGroup[] = [
   },
 ];
 
+// 관내 채용행사·채용박람회 캘린더 (고용노동부 지역고용센터 공식 페이지)
+// 워크넷/고용24에는 채용행사 전용 오픈API가 별도로 있으나(공공데이터포털 등록),
+// 기존 WORK24_API_KEY와는 다른 별도 신청 절차가 필요합니다.
+// 대신 각 지역고용센터가 운영하는 공식 "채용행사" 캘린더 페이지는 인증키 없이
+// 누구나 바로 확인할 수 있어, 우선 바로가기 링크로 안내합니다.
+export const JOB_EVENT_SITES: ExternalSiteGroup[] = [
+  {
+    category: '관내 채용행사·박람회 일정',
+    sites: [
+      {
+        name: '고양고용센터 채용행사',
+        url: 'https://www.work.go.kr/goyang/newsPlace/ctrEvent/empEventCal.do?subNaviMenuCd=20100',
+        desc: '고양시 관할, 채용박람회·구인구직 만남의 날·동행면접 일정 (031-920-3937)',
+      },
+      {
+        name: '파주고용센터 채용행사',
+        url: 'https://www.work.go.kr/paju/newsPlace/ctrEvent/empEventCal.do?subNaviMenuCd=20100',
+        desc: '파주시 관할, 채용박람회·구인구직 만남의 날·동행면접 일정 (031-860-0401)',
+      },
+      {
+        name: '서울강서고용복지+센터 채용행사',
+        url: 'https://www.work.go.kr/seoulgangseo/newsPlace/ctrEvent/empEventCal.do?subNaviMenuCd=20100',
+        desc: '서울 강서구 관할, 채용박람회·구인구직 만남의 날 일정',
+      },
+    ],
+  },
+];
+
 // 지역별(고양·파주·김포) 교육 참고 사이트
 export const EDUCATION_REFERENCE_SITES: ExternalSiteGroup[] = [
   {
@@ -67,6 +95,7 @@ export const EDUCATION_REFERENCE_SITES: ExternalSiteGroup[] = [
       { name: '고양시 평생학습포털', url: 'https://www.goyang.go.kr/edu/index.do', desc: '평생학습 강좌 안내 및 신청' },
       { name: '고양시 신중년대학', url: 'https://www.goyang.go.kr/edu/M000050/S001/conts.do', desc: '50~65세 대상, 관내 대학 연계 특화과정' },
       { name: '국제대학교 평생교육원', url: 'https://dept.kookje.ac.kr/lifelong/', desc: '고양시 소재 대학 평생교육원' },
+      { name: '동국대학교 바이오메디캠퍼스', url: 'https://bmc.dongguk.edu/main', desc: '고양시 일산동구 소재 관내 대학 (의생명 특화 캠퍼스, 평생교육원 운영)' },
       { name: '고양여성인력개발센터(새일센터)', url: 'https://www.kycenter.or.kr/', desc: '경력단절 여성 재취업 상담·훈련·인턴십' },
     ],
   },
@@ -75,7 +104,18 @@ export const EDUCATION_REFERENCE_SITES: ExternalSiteGroup[] = [
     sites: [
       { name: '파주시 평생교육포털', url: 'https://lll.paju.go.kr/', desc: '평생학습관 강좌 일정 및 신청' },
       { name: '두원공과대학교 파주캠퍼스 평생교육원', url: 'https://www.doowon.ac.kr/', desc: '파주 소재 대학 평생교육원 (031-935-7114)' },
+      { name: '서영대학교 파주캠퍼스 미래평생교육원', url: 'http://www.seoyeong.ac.kr/', desc: '파주시 월롱면 소재 관내 대학 평생교육원' },
       { name: '파주새일센터', url: 'https://saeil.mogef.go.kr/', desc: '여성새로일하기센터, 재취업 상담·훈련 (031-942-0281)' },
+    ],
+  },
+  {
+    category: '서울 강서구',
+    sites: [
+      {
+        name: '한국폴리텍대학 서울강서캠퍼스 중장년특화과정',
+        url: 'https://www.kopo.ac.kr/kangseo/content.do?menu=8847',
+        desc: '만 40세 이상 구직희망자 대상 전액 국비 직업훈련 (시니어헬스케어·한식조리·건축목공수장시공·패션제품제작 등, 2026년부터 명칭이 중장년특화과정으로 변경, 문의 1588-2282)',
+      },
     ],
   },
   {

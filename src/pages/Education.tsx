@@ -9,7 +9,7 @@ const Education: React.FC = () => {
         <div className="container">
           <h1 className="page-title">재취업 & 역량 교육</h1>
           <p className="page-subtitle">
-            고양·파주·김포 시청과 대학이 직접 운영하는 평생학습·재취업 교육 프로그램을 안내해 드립니다.
+            고양·파주·김포·서울 강서구의 시청 및 관내 대학이 직접 운영하는 평생학습·재취업 교육 프로그램을 안내해 드립니다.
           </p>
         </div>
       </div>

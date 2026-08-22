@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, MapPin, DollarSign, Filter, ExternalLink, RefreshCw, ChevronLeft, Briefcase } from 'lucide-react';
 import { fetchWork24Jobs, type Work24Job } from '../lib/work24';
-import { JOB_REFERENCE_SITES } from '../lib/externalSites';
+import { JOB_REFERENCE_SITES, JOB_EVENT_SITES } from '../lib/externalSites';
 import { classifyJobTitle, groupJobsByCategory } from '../lib/jobCategories';
 
 const REGIONS = ['전체', '고양', '파주', '김포'];
@@ -348,6 +348,49 @@ const Jobs: React.FC = () => {
             </div>
           )
         )}
+
+        {/* 관내 채용행사·박람회 안내 */}
+        <div style={{ marginTop: '60px' }}>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: '700', marginBottom: '8px', color: 'var(--text-primary)' }}>
+            관내 채용행사·채용박람회 일정
+          </h2>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '24px' }}>
+            고용노동부 지역고용센터가 운영하는 채용박람회, 구인구직 만남의 날, 동행면접 등 채용행사 캘린더예요. 눌러서 바로 확인할 수 있어요.
+          </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            {JOB_EVENT_SITES.map((group) => (
+              <div key={group.category}>
+                <h3 style={{ fontSize: '1rem', fontWeight: '700', marginBottom: '12px', color: 'var(--primary)' }}>
+                  {group.category}
+                </h3>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                  {group.sites.map((site) => (
+                    <a
+                      key={site.name}
+                      href={site.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="card"
+                      style={{
+                        flex: '1 1 220px',
+                        padding: '16px 18px',
+                        textDecoration: 'none',
+                        gap: '4px',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <span style={{ fontWeight: '700', color: 'var(--text-primary)', fontSize: '0.95rem' }}>{site.name}</span>
+                        <ExternalLink size={15} style={{ color: 'var(--text-muted)' }} />
+                      </div>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{site.desc}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* 다른 채용사이트 안내 */}
         <div style={{ marginTop: '60px' }}>
