@@ -5,3 +5,6 @@ main = "worker/index.js"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
+# /jobs, /education 같은 주소로 직접 들어오거나 새로고침해도
+# 화면(index.html)을 그대로 내려주고, 그 안의 자바스크립트가 어떤 메뉴인지 판단합니다.
+not_found_handling = "single-page-application"

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import './App.css';
 import Home from './pages/Home';
 import Education from './pages/Education';
@@ -11,14 +11,64 @@ import { Home as HomeIcon, GraduationCap, Briefcase, User, Link2, MessageCircle,
 type FontLevel = 0 | 1 | 2;
 const FONT_SIZES: Record<FontLevel, string> = { 0: '16px', 1: '18px', 2: '20px' };
 
+// 메뉴마다 실제 웹주소(경로)를 갖도록 하는 아주 가벼운 라우팅입니다.
+// (검색엔진이 "일자리", "교육" 페이지를 각각 따로 인식할 수 있게 해줍니다)
+const TAB_PATHS: Record<string, string> = {
+  home: '/',
+  jobs: '/jobs',
+  education: '/education',
+  counseling: '/counseling',
+  profile: '/profile',
+};
+
+const TAB_TITLES: Record<string, string> = {
+  home: '커리어 브릿지 | 중장년 재취업 지원 플랫폼',
+  jobs: '일자리 찾기 | 커리어 브릿지',
+  education: '맞춤 교육·훈련 과정 | 커리어 브릿지',
+  counseling: '1:1 상담지원 신청 | 커리어 브릿지',
+  profile: '내 커리어 프로필 | 커리어 브릿지',
+};
+
+function pathToTab(pathname: string): string {
+  const entry = Object.entries(TAB_PATHS).find(([, path]) => path === pathname);
+  return entry ? entry[0] : 'home';
+}
+
 function App() {
-  const [activeTab, setActiveTab] = useState<string>('home');
+  const [activeTab, setActiveTabState] = useState<string>(() => pathToTab(window.location.pathname));
   const [fontLevel, setFontLevel] = useState<FontLevel>(0);
 
   // 글자 크기 조절: 시니어 사용자를 위해 화면 전체 글자 크기를 3단계로 조절합니다.
   useEffect(() => {
     document.documentElement.style.fontSize = FONT_SIZES[fontLevel];
   }, [fontLevel]);
+
+  // 탭이 바뀔 때마다 주소창 URL과 브라우저 탭 제목도 함께 바꿔줍니다.
+  useEffect(() => {
+    document.title = TAB_TITLES[activeTab] || TAB_TITLES.home;
+  }, [activeTab]);
+
+  // 뒤로가기/앞으로가기 버튼을 눌렀을 때도 화면이 맞춰서 바뀌도록 합니다.
+  useEffect(() => {
+    const handlePopState = () => setActiveTabState(pathToTab(window.location.pathname));
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const setActiveTab = useCallback((tab: string) => {
+    setActiveTabState(tab);
+    const path = TAB_PATHS[tab] || '/';
+    // file:// 로 연 로컬 미리보기 파일에서는 주소 형식이 달라 pushState가
+    // 오류를 낼 수 있어, 실제 배포된 사이트(http/https)에서만 주소를 바꿉니다.
+    if (window.location.protocol !== 'file:' && window.location.pathname !== path) {
+      try {
+        window.history.pushState(null, '', path);
+      } catch {
+        // 미리보기 등 예외적인 환경에서는 조용히 건너뜁니다.
+      }
+    }
+    window.scrollTo(0, 0);
+  }, []);
 
   const renderContent = () => {
     switch (activeTab) {

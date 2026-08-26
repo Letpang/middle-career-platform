@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://middle-career-platform.soujinne.workers.dev/sitemap.xml
