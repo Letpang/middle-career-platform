@@ -17,5 +17,5 @@ Google 소유 확인 HTML 파일도 포함합니다.
 이전 중첩 작업 폴더와 보고서·빌드 결과·로컬 설정은 `/Users/yangsujin/dev/Git_삭제전_백업_20261202/career-consolidation`에 보관합니다.
 두 버전의 Git bundle과 미커밋 패치, 저장소 메타데이터·이슈 백업도 같은 곳에 있습니다.
 
-`middle-career` 및 빈 `middle-career-platform-` 원격 저장소는 보관 처리합니다.
+`middle-career` 및 빈 `middle-career-platform-` 원격 저장소는 통합·백업 검증 후 사용자 요청에 따라 2026-12-02 삭제했습니다.
 앞으로 수정·푸시·배포는 최신 저장소에서 진행합니다.
