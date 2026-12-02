@@ -36,10 +36,37 @@ export default {
       return handleChat(request, env);
     }
 
+    if (url.pathname === '/api/visit') {
+      return handleVisit(env);
+    }
+
     // API 경로가 아니면 평소처럼 빌드된 화면(정적 파일)을 그대로 내려줍니다.
     return env.ASSETS.fetch(request);
   },
 };
+
+// ---------------------------------------------------------------------------
+// 방문자 수 카운터
+//
+// 화면을 새로 열 때마다(=페이지가 처음 로딩될 때마다) 이 주소를 한 번 호출해서
+// 숫자를 1 늘리고, 늘어난 총 숫자를 화면(푸터)에 돌려줍니다.
+// 숫자는 Cloudflare의 "KV"라는 간단한 저장소(VISITOR_COUNTER)에 저장됩니다.
+// KV가 아직 연결되어 있지 않으면(로컬 개발 등) 조용히 빈 값을 돌려줍니다.
+// ---------------------------------------------------------------------------
+async function handleVisit(env) {
+  if (!env.VISITOR_COUNTER) {
+    return jsonResponse({ count: null }, 200, { 'Cache-Control': 'no-store' });
+  }
+
+  try {
+    const current = await env.VISITOR_COUNTER.get('total');
+    const next = (Number(current) || 0) + 1;
+    await env.VISITOR_COUNTER.put('total', String(next));
+    return jsonResponse({ count: next }, 200, { 'Cache-Control': 'no-store' });
+  } catch (err) {
+    return jsonResponse({ count: null, error: String(err) }, 200, { 'Cache-Control': 'no-store' });
+  }
+}
 
 async function handleJobs(url, env) {
   const authKey = env.WORK24_API_KEY;

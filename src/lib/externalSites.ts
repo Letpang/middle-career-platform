@@ -97,6 +97,7 @@ export const EDUCATION_REFERENCE_SITES: ExternalSiteGroup[] = [
       { name: '국제대학교 평생교육원', url: 'https://dept.kookje.ac.kr/lifelong/', desc: '고양시 소재 대학 평생교육원' },
       { name: '동국대학교 바이오메디캠퍼스', url: 'https://bmc.dongguk.edu/main', desc: '고양시 일산동구 소재 관내 대학 (의생명 특화 캠퍼스, 평생교육원 운영)' },
       { name: '고양여성인력개발센터(새일센터)', url: 'https://www.kycenter.or.kr/', desc: '경력단절 여성 재취업 상담·훈련·인턴십' },
+      { name: '경기도기술학교 북부캠퍼스', url: 'https://www.gjftech.or.kr/', desc: '고양시 덕양구 창조혁신캠퍼스 소재, 2026년 개소한 경기북부 직업훈련 거점 (전기설비·시스템냉난방·공조냉동 등 취업연계 훈련과정)' },
     ],
   },
   {
@@ -106,6 +107,7 @@ export const EDUCATION_REFERENCE_SITES: ExternalSiteGroup[] = [
       { name: '두원공과대학교 파주캠퍼스 평생교육원', url: 'https://www.doowon.ac.kr/', desc: '파주 소재 대학 평생교육원 (031-935-7114)' },
       { name: '서영대학교 파주캠퍼스 미래평생교육원', url: 'http://www.seoyeong.ac.kr/', desc: '파주시 월롱면 소재 관내 대학 평생교육원' },
       { name: '파주새일센터', url: 'https://saeil.mogef.go.kr/', desc: '여성새로일하기센터, 재취업 상담·훈련 (031-942-0281)' },
+      { name: '경기인력개발원', url: 'https://kg.korchamhrd.net/', desc: '파주시 운정신도시 소재, 대한상공회의소 운영 국비지원 직업훈련기관 (전기·기계·정보통신 등 취업연계과정, 031-940-6800)' },
     ],
   },
   {

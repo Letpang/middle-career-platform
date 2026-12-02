@@ -37,6 +37,21 @@ function pathToTab(pathname: string): string {
 function App() {
   const [activeTab, setActiveTabState] = useState<string>(() => pathToTab(window.location.pathname));
   const [fontLevel, setFontLevel] = useState<FontLevel>(0);
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+
+  // 방문자 수 카운팅: 화면이 처음 열릴 때(새로고침 포함) 딱 한 번만 서버에
+  // "방문 1회 늘려주세요" 라고 알리고, 늘어난 총 방문자 수를 받아옵니다.
+  // (메뉴를 클릭해서 이동하는 건 새로고침이 아니라서 다시 세지 않습니다)
+  useEffect(() => {
+    fetch('/api/visit')
+      .then((res) => res.json())
+      .then((data) => {
+        if (typeof data.count === 'number') setVisitorCount(data.count);
+      })
+      .catch(() => {
+        // 방문자 수를 못 가져와도 화면 이용에는 문제 없도록 조용히 넘어갑니다.
+      });
+  }, []);
 
   // 글자 크기 조절: 시니어 사용자를 위해 화면 전체 글자 크기를 3단계로 조절합니다.
   useEffect(() => {
@@ -169,6 +184,11 @@ function App() {
           <div className="footer-logo">커리어 브릿지 (Career Bridge)</div>
           <p style={{ marginBottom: '10px', fontSize: '0.85rem' }}>인생 2막, 새로운 시작과 도전을 위한 중장년 전문 커리어 매칭 시스템</p>
           <p style={{ fontSize: '0.75rem' }}>© {new Date().getFullYear()} Career Bridge. All rights reserved.</p>
+          {visitorCount !== null && (
+            <p style={{ fontSize: '0.75rem', marginTop: '6px', opacity: 0.8 }}>
+              누적 방문자 수: {visitorCount.toLocaleString()}명
+            </p>
+          )}
         </div>
       </footer>
 
